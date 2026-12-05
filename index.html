@@ -150,7 +150,7 @@
             </li>
             <li>
               <span class="mono date-col">27 – 30 Ara</span>
-              <span class="phase-col"><strong>Faz 4:</strong> Kontrollü bonus özellikler ve uç testler</span>
+              <span class="phase-col"><strong>Faz 4:</strong> İki kademeli ayrılma, paraşüt kurtarma ve uç testler</span>
             </li>
             <li>
               <span class="mono date-col">31 Ara – 05 Oca</span>
@@ -352,6 +352,26 @@
             h_max = h_1 + v_b² / (2 · g)
           </div>
           <p class="small-note">Δt = 0.1, 0.01 ve 0.001 s için sayısal h_max ile analitik h_max arasındaki bağıl hata tablosunu rapora ekleyin.</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>İki Kademeli Ayrılma (<span class="mono">Staging · Seçili Ek</span>)</h3>
+          <div class="eq-block mono">
+            t &le; t_b1 : m = m_1 + m_2, F = F_1<br>
+            t = t_b1 : m &larr; m − m_1,dry (MECO)<br>
+            t_b1 &lt; t &le; t_b1+t_b2 : m = m_2, F = F_2
+          </div>
+          <p class="small-note">1. kademe boş gövdesi atıldığında toplam kütle aniden düşer ve 2. kademe daha yüksek ivmeyle ateşlenir; yörüngede MECO noktası işaretlenir.</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>Paraşüt Kurtarma (<span class="mono">Recovery · Seçili Ek</span>)</h3>
+          <div class="eq-block mono">
+            Koşul : v_y &lt; 0  ve  y &le; y_deploy<br>
+            F_d   = 0.5 · ρ · C_d,chute · A_chute · v²<br>
+            Güvenli İniş : |v_y(y=0)| &le; 5 m/s
+          </div>
+          <p class="small-note">Tepe noktası sonrası alçalışta sürüklenme alanı büyütülür; roket terminal hıza düşürülerek güvenli iniş bonusu hesaplanır.</p>
         </div>
       </div>
     </section>
