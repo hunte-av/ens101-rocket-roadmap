@@ -57,11 +57,10 @@ rocket-sim/
 - [ ] `animate_flight.m`: `animatedline` / `XData`-`YData` güncellemesi ve `drawnow limitrate` ile akıcı çizim.
 - [ ] `draw_hud.m`: Anlık irtifa, hız, kalan yanma süresi, hedef bilgisi ve mat teknik renk paleti (`#F7F6F2`, `#1A1D21`, `#1B365D`, `#A8382B`, `#2D5E40`).
 
-## Faz 4 — Seçili Ek Özellikler (Kademe Ayrılması & Paraşüt) ve Uç Testler (27 – 30 Aralık 2026)
+## Faz 4 — Kontrollü Bonus Özellikler ve Uç Testler (27 – 30 Aralık 2026)
 
-- [ ] **İki Kademeli Roket Ayrılması (Multi-Stage Separation):** 1. kademe yakıtı bittiğinde ($t = t_{\text{burn1}}$) boş 1. kademe kütlesini ($m_{1,\text{dry}}$) at, 2. kademe motorunu ateşle ve grafikte MECO / Staging noktasını işaretle.
-- [ ] **Paraşüt Açma ve Güvenli İniş (Recovery Phase):** Tepe noktası sonrası alçalışta ($v_y < 0$ ve $y \le y_{\text{deploy}}$) paraşüt sürüklenme alanını ($A_{\text{chute}}, C_{d,\text{chute}}$) devreye al; iniş hızı $\le 5\,\text{m/s}$ ise kurtarma bonusu ver.
-- [ ] Uç durum testleri (`%0` itki, yetersiz itki, `0°`/`90°` açı, kademe ayrılması kütle kontrolü, paraşütsüz iniş, seviye geçiş temizliği).
+- [ ] 5 zorunlu seviye hatasız çalıştıktan sonra en fazla 2–3 ek özellik (değişken kütle $m(t)$, opsiyonel hava direnci, yerel skor tablosu).
+- [ ] Uç durum testleri (`%0` itki, yetersiz itki, `0°`/`90°` açı, geçersiz kullanıcı girdileri, seviye geçiş temizliği).
 
 ## Faz 5 — Teknik Rapor ve Teknik Poster (31 Aralık 2026 – 5 Ocak 2027)
 
@@ -79,11 +78,11 @@ rocket-sim/
 
 ## PDF Dışı Önerilen Ekstra Mühendislik Özellikleri
 
-5 zorunlu seviye eksiksiz tamamlandıktan sonra projeyi öne çıkarabilecek, MATLAB/Octave'da harici kütüphane gerektirmeyen 8 özgün ek özellik (**1 ve 3 proje kapsamına eklendi**):
+5 zorunlu seviye eksiksiz tamamlandıktan sonra projeyi öne çıkarabilecek, MATLAB/Octave'da harici kütüphane gerektirmeyen 8 özgün ek özellik:
 
-1. **[SEÇİLDİ] İki Kademeli Roket Ayrılması (Multi-Stage Separation):** 1. kademe yakıtı bitince boş gövde kütlesi atılır, 2. kademe ateşlenir; yörünge üzerinde ayrılma noktası (MECO / Staging) işaretlenir.
+1. **İki Kademeli Roket Ayrılması (Multi-Stage Separation):** 1. kademe yakıtı bitince boş gövde kütlesi atılır, 2. kademe ateşlenir; yörünge üzerinde ayrılma noktası (MECO / Staging) işaretlenir.
 2. **İrtifa Bağımlı Atmosfer Yoğunluğu ve Max-Q:** $\rho(y) = \rho_0 e^{-y/H}$ üstel atmosfer modeli ile maksimum dinamik basınç ($q = \frac{1}{2}\rho v^2$) noktasının tespiti.
-3. **[SEÇİLDİ] Paraşüt Açma ve Güvenli İniş (Recovery Phase):** Alçalışta belirli irtifada sürüklenme alanı ($A$) ve $C_d$ artışı; güvenli iniş hızı ($\le 5\,\text{m/s}$) bonusu.
+3. **Paraşüt Açma ve Güvenli İniş (Recovery Phase):** Alçalışta belirli irtifada sürüklenme alanı ($A$) ve $C_d$ artışı; güvenli iniş hızı ($\le 5\,\text{m/s}$) bonusu.
 4. **Uçuş Sonrası Telemetri Paneli ve CSV Dışa Aktarma:** `İrtifa(t)`, `Hız(t)` ve `G-Kuvveti(t)` alt grafikleri (`subplot`) + tek tuşla `.csv` çıktısı.
 5. **Önceki Deneme Hayalet Yörüngesi (Ghost Trajectory):** Bir önceki atışın kesikli gri çizgiyle grafikte kalması (özellikle Level 2, 4 ve 5 için iteratif ayar kolaylığı).
 6. **Canlı Sayısal Çözücü Karşılaştırması (Euler vs RK4):** Aynı fırlatmanın iki çözücüyle üst üste çizdirilip $\Delta t$ hassasiyetinin canlı gösterilmesi.

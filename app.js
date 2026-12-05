@@ -109,24 +109,19 @@
     {
       id: 'faz-4',
       badge: 'FAZ 4',
-      title: 'Seçili Ek Özellikler (Kademe Ayrılması & Paraşüt) ve Uç Testler',
+      title: 'Kontrollü Bonus Özellikler ve Uç Testler',
       dates: '27 – 30 Aralık 2026',
-      goal: '5 zorunlu seviye hatasız çalıştıktan sonra seçilen iki mühendislik özelliğini (İki Kademeli Ayrılma ve Paraşüt Kurtarma) entegre edip tüm uç durumları test etmek.',
+      goal: '5 zorunlu seviye hatasız çalıştıktan sonra seçili bonusları eklemek ve tüm uç durumları test etmek.',
       tasks: [
         {
-          id: 'f4-staging',
-          text: 'İki Kademeli Roket Ayrılması (Multi-Stage Separation) ekle',
-          detail: '1. kademe yakıtı bitince (t = t_burn1) boş 1. kademe kütlesini (m_stage1_dry) at, 2. kademe motorunu ateşle ve grafikte MECO / Staging noktasını işaretle.'
-        },
-        {
-          id: 'f4-parachute',
-          text: 'Paraşüt Açma ve Güvenli İniş (Recovery Phase) ekle',
-          detail: 'Tepe noktası (apogee) sonrası alçalışta (v_y < 0 ve y ≤ y_deploy) paraşüt sürüklenme alanını (A_chute, C_d) devreye al; iniş hızı ≤ 5 m/s ise kurtarma bonusu ver.'
+          id: 'f4-bonus',
+          text: 'En fazla 2–3 temiz ek özellik uygula',
+          detail: 'Değişken yakıt kütlesi m(t), opsiyonel hava direnci toggle veya yerel skor tablosu (.csv/.mat).'
         },
         {
           id: 'f4-edge',
           text: 'Uç durum (edge case) testlerini tamamla',
-          detail: '%0 ve yetersiz itki, 0°/90° açı, kademe ayrılmasında kütle/sıfır kontrolü, paraşüt açılmadan yere çarpma ve seviye geçişlerinde grafik temizliği.'
+          detail: '%0 ve yetersiz itki, 0°/90° açı, geçersiz metin girdileri ve seviye geçişlerinde grafik temizliği.'
         }
       ]
     },
@@ -332,7 +327,7 @@
     applyFilter();
   }
 
-  const EXTRAS_STORAGE_KEY = 'ens101_rocket_extras_v2';
+  const EXTRAS_STORAGE_KEY = 'ens101_rocket_extras_v1';
 
   const EXTRA_FEATURES = [
     {
@@ -409,17 +404,12 @@
     }
   ];
 
-  const DEFAULT_EXTRAS = {
-    'ex-staging': true,
-    'ex-parachute': true
-  };
-
   function loadExtras() {
     try {
       const raw = localStorage.getItem(EXTRAS_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { ...DEFAULT_EXTRAS };
+      return raw ? JSON.parse(raw) : {};
     } catch {
-      return { ...DEFAULT_EXTRAS };
+      return {};
     }
   }
 
