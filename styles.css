@@ -822,6 +822,112 @@ code {
   color: var(--ink-muted);
 }
 
+/* Extra Engineering Features */
+.selected-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--navy-soft);
+  border: 1px solid #D3DCE8;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.extra-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.extra-card.is-selected {
+  border-color: var(--navy);
+  background: #FCFDFD;
+  box-shadow: inset 3px 0 0 var(--navy);
+}
+
+.extra-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.extra-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+}
+
+.tag-effort-low { color: var(--forest); background: var(--forest-soft); border-color: #C7DFD0; }
+.tag-effort-med { color: var(--navy); background: var(--navy-soft); border-color: #D3DCE8; }
+.tag-effort-high { color: var(--rust); background: #F8ECEA; border-color: #E4C5C0; }
+
+.extra-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.extra-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.extra-tech {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+  padding-top: 8px;
+  border-top: 1px solid var(--surface-muted);
+}
+
+.extra-tech strong {
+  color: var(--ink-muted);
+}
+
+.extra-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: pointer;
+  user-select: none;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.extra-pick input {
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -855,7 +961,8 @@ code {
   .weights-grid,
   .arch-grid,
   .physics-grid,
-  .deliverables-grid {
+  .deliverables-grid,
+  .extras-grid {
     grid-template-columns: 1fr;
   }
 
@@ -881,6 +988,7 @@ code {
   .phase-card,
   .deliv-card,
   .formula-card,
+  .extra-card,
   .status-panel {
     break-inside: avoid;
   }

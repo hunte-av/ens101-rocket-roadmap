@@ -327,18 +327,172 @@
     applyFilter();
   }
 
+  const EXTRAS_STORAGE_KEY = 'ens101_rocket_extras_v1';
+
+  const EXTRA_FEATURES = [
+    {
+      id: 'ex-staging',
+      title: 'İki Kademeli Roket Ayrılması (Multi-Stage Separation)',
+      category: 'Fizik & Modelleme',
+      effort: 'Orta',
+      effortClass: 'tag-effort-med',
+      desc: '1. kademe yakıtı tükendiğinde boş gövde kütlesi (m_stage1) atılır ve 2. kademe motoru ateşlenir. Yörünge üzerinde ayrılma noktası (MECO / Staging) işaretlenir.',
+      tech: 'Tsiolkovsky mantığına uygun ani kütle düşüşü; raporda tek kademeli ve iki kademeli maksimum irtifa karşılaştırması.'
+    },
+    {
+      id: 'ex-maxq',
+      title: 'İrtifa Bağımlı Atmosfer Yoğunluğu ve Max-Q İşaretçisi',
+      category: 'Aerodinamik',
+      effort: 'Düşük',
+      effortClass: 'tag-effort-low',
+      desc: 'Sabit hava yoğunluğu yerine üstel atmosfer modeli ρ(y) = ρ₀·exp(−y/H) kullanılır. Uçuşta maksimum dinamik basıncın (Max-Q = 0.5·ρ·v²) oluştuğu an tespit edilip yörüngede gösterilir.',
+      tech: 'step_rocket.m içine 4 satırlık yoğunluk hesabı ve q_max indeksi; gerçek uzay uçuşu terminolojisiyle güçlü rapor katkısı.'
+    },
+    {
+      id: 'ex-parachute',
+      title: 'Paraşüt Açma ve Güvenli İniş (Recovery Phase)',
+      category: 'Oyun & Fizik',
+      effort: 'Orta',
+      effortClass: 'tag-effort-med',
+      desc: 'Roket tepe noktasını (apogee) geçip alçalmaya başladığında belirlenen irtifada paraşüt açılır; sürüklenme alanı (A) ve C_d büyür. İniş hızı ≤ 5 m/s ise kurtarma bonusu verilir.',
+      tech: 'v_y < 0 ve y < y_deploy koşulunda parametre değişimi; iniş hızına göre hasar/başarı durumu.'
+    },
+    {
+      id: 'ex-telemetry',
+      title: 'Uçuş Sonrası Telemetri Paneli ve CSV Dışa Aktarma',
+      category: 'Analiz & UI',
+      effort: 'Düşük',
+      effortClass: 'tag-effort-low',
+      desc: 'Uçuş bittiğinde tek tıkla 3’lü mühendislik grafiği açılır: İrtifa(t), Toplam Hız(t) ve G-Kuvveti(t). Ayrıca tüm uçuş verisi tek tuşla .csv olarak kaydedilebilir.',
+      tech: 'subplot(3,1,k) ile ayrı analiz penceresi ve writetable / csvwrite ile veri çıktısı.'
+    },
+    {
+      id: 'ex-ghost',
+      title: 'Önceki Deneme Hayalet Yörüngesi (Ghost Trajectory)',
+      category: 'Oynanabilirlik',
+      effort: 'Düşük',
+      effortClass: 'tag-effort-low',
+      desc: 'Level 2, 4 ve 5’te oyuncunun bir önceki atışı kesikli gri çizgi olarak grafikte kalır. Oyuncu itki veya açıyı güncellediğinde hedefe ne kadar yaklaştığını doğrudan görür.',
+      tech: 'Son uçuşun (x, y) dizisini bellekte tutup yeni çizimden önce dashed line (-- ) olarak çizmek.'
+    },
+    {
+      id: 'ex-solver-diff',
+      title: 'Canlı Sayısal Çözücü Karşılaştırması (Euler vs RK4)',
+      category: 'Sayısal Yöntem',
+      effort: 'Orta',
+      effortClass: 'tag-effort-med',
+      desc: 'Arayüzdeki bir seçenekle aynı fırlatma hem Euler hem RK4 ile eşzamanlı hesaplanıp üst üste çizdirilir; Δt büyütüldüğünde oluşan sayısal sapma canlı gözlenir.',
+      tech: 'Sunumda ve %20’lik doğrulama kriterinde jürinin en çok ilgisini çekecek teknik gösterim.'
+    },
+    {
+      id: 'ex-autopilot',
+      title: 'Ters Problem Çözücü / Otomatik Nişan Hesaplayıcı',
+      category: 'Algoritma',
+      effort: 'Yüksek',
+      effortClass: 'tag-effort-high',
+      desc: 'Verilen hedef irtifa (Level 2) veya sabit hedef koordinatı (Level 4) için gereken yaklaşık itki/açı değerini sayısal kök bulma (bisection / fzero) ile hesaplayan “Mühendislik İpucu” aracı.',
+      tech: 'Hedef hata fonksiyonunu minimize eden 15–20 satırlık bisection döngüsü; sunumda canlı demo için ideal.'
+    },
+    {
+      id: 'ex-wind-shear',
+      title: 'İrtifa Katmanlı Rüzgâr Profili (Wind Shear)',
+      category: 'Çevre Modeli',
+      effort: 'Orta',
+      effortClass: 'tag-effort-med',
+      desc: 'Tek sabit rüzgâr yerine irtifaya göre yön ve şiddet değiştiren katmanlar (ör. 0–250 m hafif rüzgâr, 250 m üstü ters jet akımı) ve eksen kenarında rüzgâr yön okları.',
+      tech: 'İrtifa aralığına göre w_x(y) fonksiyonu ve göreceli hız v_rel = v_x − w_x(y) üzerinden sürüklenme hesabı.'
+    }
+  ];
+
+  function loadExtras() {
+    try {
+      const raw = localStorage.getItem(EXTRAS_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveExtras(state) {
+    try {
+      localStorage.setItem(EXTRAS_STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Sessizce devam et
+    }
+  }
+
+  let selectedExtras = loadExtras();
+  const extrasContainer = document.getElementById('extras-container');
+  const extraCounterEl = document.getElementById('extra-counter');
+
+  function updateExtraCounter() {
+    const count = EXTRA_FEATURES.filter((item) => selectedExtras[item.id]).length;
+    extraCounterEl.textContent = `${count} özellik seçildi`;
+  }
+
+  function renderExtras() {
+    if (!extrasContainer) return;
+    extrasContainer.innerHTML = '';
+
+    EXTRA_FEATURES.forEach((item) => {
+      const isSelected = Boolean(selectedExtras[item.id]);
+      const card = document.createElement('article');
+      card.className = `extra-card${isSelected ? ' is-selected' : ''}`;
+
+      card.innerHTML = `
+        <div class="extra-top">
+          <div class="extra-meta">
+            <span class="tag">${item.category}</span>
+            <span class="tag ${item.effortClass}">Efor: ${item.effort}</span>
+          </div>
+        </div>
+        <h3>${item.title}</h3>
+        <p class="extra-desc">${item.desc}</p>
+        <p class="extra-tech"><strong>Uygulama Notu:</strong> ${item.tech}</p>
+      `;
+
+      const pickLabel = document.createElement('label');
+      pickLabel.className = 'extra-pick';
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = isSelected;
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = isSelected ? 'Proje kapsamına dahil edildi' : 'Proje kapsamına ekle';
+
+      cb.addEventListener('change', () => {
+        selectedExtras[item.id] = cb.checked;
+        card.classList.toggle('is-selected', cb.checked);
+        textSpan.textContent = cb.checked ? 'Proje kapsamına dahil edildi' : 'Proje kapsamına ekle';
+        saveExtras(selectedExtras);
+        updateExtraCounter();
+      });
+
+      pickLabel.appendChild(cb);
+      pickLabel.appendChild(textSpan);
+      card.appendChild(pickLabel);
+      extrasContainer.appendChild(card);
+    });
+
+    updateExtraCounter();
+  }
+
   filterCheckbox.addEventListener('change', () => {
     showOnlyRemaining = filterCheckbox.checked;
     applyFilter();
   });
 
   resetBtn.addEventListener('click', () => {
-    if (!window.confirm('Tüm görev işaretlemelerini sıfırlamak istediğinize emin misiniz?')) {
+    if (!window.confirm('Tüm görev ve ekstra özellik işaretlemelerini sıfırlamak istediğinize emin misiniz?')) {
       return;
     }
     progress = {};
+    selectedExtras = {};
     saveProgress(progress);
+    saveExtras(selectedExtras);
     renderPhases();
+    renderExtras();
   });
 
   printBtn.addEventListener('click', () => {
@@ -359,6 +513,7 @@
   });
 
   renderPhases();
+  renderExtras();
   updateCountdown();
   setInterval(updateCountdown, 60000);
 })();

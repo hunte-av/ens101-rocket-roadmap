@@ -73,3 +73,18 @@ rocket-sim/
 - [ ] Proje klasörünü başka bir dizine kopyalayıp tek komutla (`main.m`) çalıştırarak bağımlılık kontrolü yap.
 - [ ] `README.md` ve fonksiyon açıklamalarını gözden geçir.
 - [ ] Sunumda gelebilecek temel fizik ve sayısal yöntem sorularına hazırlan.
+
+---
+
+## PDF Dışı Önerilen Ekstra Mühendislik Özellikleri
+
+5 zorunlu seviye eksiksiz tamamlandıktan sonra projeyi öne çıkarabilecek, MATLAB/Octave'da harici kütüphane gerektirmeyen 8 özgün ek özellik:
+
+1. **İki Kademeli Roket Ayrılması (Multi-Stage Separation):** 1. kademe yakıtı bitince boş gövde kütlesi atılır, 2. kademe ateşlenir; yörünge üzerinde ayrılma noktası (MECO / Staging) işaretlenir.
+2. **İrtifa Bağımlı Atmosfer Yoğunluğu ve Max-Q:** $\rho(y) = \rho_0 e^{-y/H}$ üstel atmosfer modeli ile maksimum dinamik basınç ($q = \frac{1}{2}\rho v^2$) noktasının tespiti.
+3. **Paraşüt Açma ve Güvenli İniş (Recovery Phase):** Alçalışta belirli irtifada sürüklenme alanı ($A$) ve $C_d$ artışı; güvenli iniş hızı ($\le 5\,\text{m/s}$) bonusu.
+4. **Uçuş Sonrası Telemetri Paneli ve CSV Dışa Aktarma:** `İrtifa(t)`, `Hız(t)` ve `G-Kuvveti(t)` alt grafikleri (`subplot`) + tek tuşla `.csv` çıktısı.
+5. **Önceki Deneme Hayalet Yörüngesi (Ghost Trajectory):** Bir önceki atışın kesikli gri çizgiyle grafikte kalması (özellikle Level 2, 4 ve 5 için iteratif ayar kolaylığı).
+6. **Canlı Sayısal Çözücü Karşılaştırması (Euler vs RK4):** Aynı fırlatmanın iki çözücüyle üst üste çizdirilip $\Delta t$ hassasiyetinin canlı gösterilmesi.
+7. **Ters Problem Çözücü / Otomatik Nişan Hesaplayıcı:** Hedef irtifa veya sabit hedef için gereken yaklaşık itki/açı değerini bisection / `fzero` ile bulan mühendislik ipucu aracı.
+8. **İrtifa Katmanlı Rüzgâr Profili (Wind Shear):** İrtifaya göre yön ve şiddet değiştiren rüzgâr katmanları ve göreceli hız üzerinden sürüklenme hesabı.
